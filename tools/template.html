@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>やしろの教材レビュー</title>
+<meta name="claude:search" content="社会科教材クリエイターやしろのnote教材に寄せられた先生方のレビューを一覧できるページ。総レビュー数のカウンター、ジャンルの絞り込みボタン、教材ごとのサムネの横に校種別に色分けしたレビューカードが横に並ぶ。お客様の声、口コミ一覧。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6efe3,#1d1a16);--card:light-dark(#fffdf8,#28241f);--ink:light-dark(#2d2620,#f1eadf);--mute:light-dark(#7a6e62,#b5aa9c);--line:light-dark(#e6dccb,#3a342d);--acc:light-dark(#c8762b,#e9a45f);--accbg:light-dark(#f1dfc6,#3a2c1d);
+--sho:light-dark(#3f8a4a,#8fd39a);--shobg:light-dark(#e1f0de,#1f3322);--chu:light-dark(#2f6fb3,#8dbff0);--chubg:light-dark(#dde9f6,#1b2b3d);--ko:light-dark(#7a4fb5,#c4a6ef);--kobg:light-dark(#ebe2f6,#2c2240);--dai:light-dark(#b0533a,#f0a48c);--daibg:light-dark(#f6e0d8,#3a231c);--toku:light-dark(#2b8a8a,#86d6d3);--tokubg:light-dark(#dcf1ef,#1a3331);--etc:light-dark(#6b6259,#c9bfb3);--etcbg:light-dark(#ece6dc,#332e28)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "M PLUS Rounded 1c",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 16px 48px}
+h1,.ttl,.num{font-family:"M PLUS Rounded 1c",sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><div class="wrap">
+<style>
+header{text-align:center;margin-bottom:22px}
+h1{font-size:clamp(28px,7.5vw,40px);line-height:1.2;margin:0 0 4px}
+.by{color:var(--mute);font-size:14px;margin:0}@media(max-width:560px){header .by{font-size:12px}}
+.ctr{background:var(--accbg);border-radius:20px;padding:22px 16px;text-align:center;margin:18px auto 0;max-width:520px}
+.ctr p{margin:0;color:var(--acc);font-size:14px}.ctr{position:relative}.upd{position:absolute;top:10px;right:12px;font-size:13px;padding:3px 10px;color:var(--mute);background:var(--card);border-radius:999px;font-weight:500}@media(max-width:560px){.upd{font-size:11px;padding:2px 8px}}
+.num{font-size:clamp(48px,12vw,68px);font-weight:700;line-height:1.1;color:var(--acc);font-variant-numeric:tabular-nums}
+.num small{font-size:18px;margin-left:4px}
+.bd{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}.bd span{font-size:13px;padding:4px 12px;border-radius:999px;background:var(--cb);color:var(--c);font-weight:500;white-space:nowrap}.bd b{font-size:15px;margin-left:4px}@media(max-width:560px){.ctr{padding:20px 8px}.bd{gap:3px;flex-wrap:nowrap}.bd span{font-size:11px;padding:3px 7px}.bd b{font-size:12.5px;margin-left:2px}}
+</style>
+<header><h1>教材レビュー</h1><p class="by">やしろ＠社会科教材クリエイター</p>
+<div class="ctr"><p>総レビュー数</p><div class="num"><span id="n">0</span></div><div class="bd" id="bd"></div></div></header>
+<style>
+.chips{display:flex;flex-wrap:nowrap;gap:4px;margin:0 0 22px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;font:inherit;font-size:14px;padding:10px 14px;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:none;color:var(--mute);cursor:pointer}
+.chips button:hover{color:var(--ink)}
+.chips button[aria-pressed=true]{color:var(--acc);border-bottom-color:var(--acc);font-weight:700}
+.chips button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+@media(max-width:560px){.chips{gap:0;justify-content:space-between}.chips button{font-size:11.5px;padding:8px 3px;letter-spacing:-.02em}}
+</style>
+<nav class="chips" id="chips" aria-label="ジャンルで絞り込む"></nav>
+<style>
+.item{margin-bottom:28px}@media(max-width:560px){.item{margin-bottom:10px}}
+.ttl{font-size:19px;font-weight:700;margin:0;line-height:1.3;border-left:5px solid var(--acc);padding-left:10px}
+.cnt{font-size:12px;font-weight:500;margin-left:8px;padding:3px 10px;border-radius:999px;background:var(--accbg);color:var(--acc);vertical-align:3px;font-family:"M PLUS Rounded 1c",sans-serif;white-space:nowrap;border:0;cursor:pointer}.cnt:hover{filter:brightness(.95)}.cnt:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.ov{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column}.ov[hidden]{display:none}.ovh{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);max-width:1100px;width:100%;margin:0 auto}.ovh h2{flex:1;font-size:18px;margin:0;font-family:"M PLUS Rounded 1c",sans-serif}.ovh small{font-size:13px;color:var(--mute);font-weight:400;margin-left:6px}.ovx{font:inherit;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}.ovb{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}.ovg{max-width:1100px;margin:0 auto;padding:16px;columns:3 260px;column-gap:12px}.ovg .rv{break-inside:avoid;margin-bottom:12px;width:auto;flex:none;display:block;cursor:default}.ovg .tx{display:block;-webkit-line-clamp:unset}body.lock{overflow:hidden}
+.hd{display:flex;align-items:flex-end;gap:12px}.hd>div:first-child{flex:1}.nav{display:flex;gap:6px}.nav button{font:inherit;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:18px;line-height:1}.nav button:hover{border-color:var(--acc);color:var(--acc)}@media(hover:none){.nav{display:none}}
+.sub{font-size:13px;color:var(--mute);margin:2px 0 10px;padding-left:15px}
+.row{display:flex;gap:14px;align-items:flex-start}
+.side{flex:0 0 clamp(130px,26vw,240px)}
+.th{border-radius:12px;overflow:hidden;display:block;border:1px solid var(--line)}
+.parts{margin-top:8px}.parts p{font-size:11px;color:var(--mute);margin:0 0 4px}.pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.pg a{display:block;color:var(--mute);text-decoration:none;font-size:11px;text-align:center;line-height:1.3}.pg img{display:block;width:100%;aspect-ratio:1280/670;object-fit:cover;border-radius:6px;border:1px solid var(--line);margin-bottom:3px}.pg a:hover img{border-color:var(--acc)}
+.th img{display:block;width:100%;aspect-ratio:1280/670;object-fit:cover}
+.tr{display:flex;gap:10px;overflow-x:auto;flex:1;padding-bottom:8px;scroll-snap-type:x proximity;align-items:flex-start}
+.tr{scrollbar-width:thin;scrollbar-color:var(--line) transparent}.tr::-webkit-scrollbar{height:6px}.tr::-webkit-scrollbar-track{background:transparent}.tr::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}.tr:hover{scrollbar-color:var(--mute) transparent}.tr:hover::-webkit-scrollbar-thumb{background:var(--mute)}
+.rv{flex:0 0 220px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tag{display:inline-block;font-size:12px;padding:2px 10px;border-radius:8px;background:var(--cb);color:var(--c);margin-bottom:6px;font-weight:500}
+.tx{font-size:14px;line-height:1.7;margin:0;white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.rv.open .tx{display:block}
+.more{font:inherit;font-size:12px;color:var(--acc);background:none;border:0;padding:6px 0 0;cursor:pointer}
+.empty{color:var(--mute);text-align:center;padding:30px 0}
+@media(max-width:560px){.row{gap:10px;flex-wrap:wrap}.side{display:contents}.th{flex:0 0 108px;align-self:flex-start}.tr{flex:1 1 0}.parts{order:3;flex:0 0 100%;margin-top:0}.pg{gap:8px}.rv{flex-basis:200px;padding:10px 12px}.tx{font-size:13px}.ttl{font-size:17px}}
+.oth{margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}.oth[hidden]{display:none}.oh{font-size:17px;margin:0 0 14px}.og{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px 14px}.oc{display:block;color:var(--ink);text-decoration:none}.oc img{display:block;width:100%;aspect-ratio:1280/670;object-fit:cover;border-radius:10px;border:1px solid var(--line)}.oc:hover img{border-color:var(--acc)}.oc b{display:block;font-size:14px;margin-top:6px;line-height:1.35}.oc span{display:block;font-size:12px;color:var(--mute);margin-top:2px}.oc i{font-style:normal;font-size:11px;padding:1px 7px;border-radius:6px;background:var(--accbg);color:var(--acc);margin-left:6px;vertical-align:1px;white-space:nowrap}@media(max-width:560px){.og{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}.oc b{font-size:13px}}
+@media(max-width:560px){.item{display:grid;grid-template-columns:minmax(0,1fr) 120px;column-gap:12px;align-items:start}.row{display:contents}.hd{grid-column:1;grid-row:1}.item .th{grid-column:2;grid-row:1/span 2;margin-top:2px}.item .tr{grid-column:1/-1;grid-row:3;margin-top:10px}.item .parts{grid-column:1;grid-row:2;margin:0 0 2px}.item .parts p{display:none}.item .pg{display:flex;flex-wrap:wrap;gap:6px}.item .pg a{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 10px 4px 4px;text-align:left;line-height:1.3}.item .pg a::after{content:"›";color:var(--mute)}.item .pg img{width:44px;margin:0;border-radius:5px;flex:none}.ttl{font-size:17px}}
+@keyframes chip{from{opacity:0;transform:translateY(8px) scale(.8)}to{opacity:1;transform:none}}.bd.wait span{opacity:0}.bd.in span{opacity:0;animation:chip .35s ease-out forwards}
+.mag{display:flex;gap:16px;align-items:center;text-decoration:none;color:var(--ink);background:var(--card);border:1.5px solid var(--acc);border-radius:16px;padding:14px;margin:34px 0 0;position:relative}.mag[hidden]{display:none}.mag img{width:260px;flex:none;border-radius:10px;aspect-ratio:1280/670;object-fit:cover}.mag .mb{flex:1}.mag .mt{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--acc);border-radius:6px;padding:2px 8px;margin-bottom:6px}.mag .mth{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:8px}.mag .mth img{width:100%!important;border-radius:5px!important;border:1px solid var(--line)}.mag h2{font-size:18px;margin:0 0 2px;font-family:"M PLUS Rounded 1c",sans-serif}.mag .ms{font-size:13px;color:var(--acc);margin:0 0 8px;font-weight:700}.mag ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px}.mag li{font-size:11.5px;color:var(--mute);background:var(--bg);border-radius:6px;padding:2px 8px}.mag .go{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:var(--acc)}.mag:hover{filter:brightness(1.02)}@media(max-width:560px){.mag{flex-direction:column;align-items:stretch;gap:10px;padding:12px;margin-top:24px}.mag img{width:100%}.mag h2{font-size:16px}}
+.ctr{overflow:hidden}.fwp{position:absolute;width:6px;height:6px;border-radius:50%;margin:-3px 0 0 -3px;pointer-events:none;animation:fw 1s cubic-bezier(.15,.7,.3,1) forwards;box-shadow:0 0 6px currentColor}@keyframes fw{0%{transform:translate(0,0) scale(1);opacity:1}70%{opacity:1}100%{transform:translate(var(--x),calc(var(--y) + 18px)) scale(.4);opacity:0}}
+.send{text-align:center;margin:16px 0 0}.send a{display:inline-block;background:#06C755;color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:12px 26px;border-radius:999px;box-shadow:0 4px 14px rgba(6,199,85,.25)}.send a:hover{filter:brightness(1.05)}.upd2{text-align:center;font-size:12px;color:var(--mute);margin:40px 0 0}
+.item .parts>p{display:none}
+.note{font-size:12px;color:var(--mute);text-align:center;margin-top:30px}
+</style>
+<main id="list"></main>
+<div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-labelledby="ovt"><div class="ovh"><h2 id="ovt"></h2><button type="button" class="ovx" id="ovx" aria-label="閉じる">×</button></div><div class="ovb" id="ovb"><div class="ovg" id="ovg"></div></div></div>
+<section class="oth" id="oth"><h2 class="oh">その他の教材</h2><div class="og" id="og"></div></section>
+<p class="empty" id="em" hidden>このジャンルの教材は準備中です</p>
+<p class="upd2">公式LINEに届いたレビューを掲載中（最終更新：2026.12.19）</p>
+<div class="send"><a href="https://lin.ee/IuhpaRv" target="_blank" rel="noopener">公式LINEでレビューを送る ›</a></div>
+<p class="note">プレビュー版：サムネは確認用に埋め込んでいます</p>
+</div>
+<script>
+{
+const ITEMS=__DATA__;
+const OTH=__OTHERS__;
+const G=["地理","歴史","公民","アクティビティー","ICT・AI","テスト"];
+const K={"小学校":"sho","中学校":"chu","高等学校":"ko","大学生":"dai","特別支援学校":"toku"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const chips=document.getElementById('chips'),list=document.getElementById('list'),em=document.getElementById('em');
+chips.innerHTML=["すべて",...G].map((g,i)=>`<button type="button" data-g="${esc(i?g:'all')}" aria-pressed="${i?'false':'true'}">${esc(g)}</button>`).join('');
+const thumb=(url,src,alt)=>`<a class="th" href="${esc(url)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="${esc(alt)}"></a>`;
+const mini=(label,ps)=>`<div class="parts"><p>${esc(label)}</p><div class="pg">${ps.map(p=>`<a href="${esc(p.url)}" target="_blank" rel="noopener"><img src="${esc(p.thumb)}" alt="${esc(p.title)}">${esc(p.label)}</a>`).join('')}</div></div>`;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const mix=rs=>{const a=shuffle([...rs]);if(a.length>2&&a[0].s===a[1].s){const j=a.findIndex((r,i)=>i>1&&r.s!==a[0].s);if(j>0)[a[1],a[j]]=[a[j],a[1]]}return a};
+const render=g=>{const vis=shuffle(ITEMS.filter(it=>g==='all'||it.genres.includes(g)));
+list.innerHTML=vis.map(it=>{const pt=g!=='all'&&it.parts?it.parts.find(p=>p.genre===g):null;
+const title=pt?pt.name:it.title,sub=pt?pt.sub:it.sub,gen=pt?pt.genre:it.genres.join('・');
+const side=pt?thumb(pt.url,pt.thumb,pt.title)+mini('▼地歴公民セットはこちら',[{url:it.url,thumb:it.thumb,title:it.title,label:'授業開き3選'}])
+ :thumb(it.url,it.thumb,it.title+'のnote記事')+(it.parts?mini(it.partsLabel||'▼個別記事はこちら',it.parts):'');
+return `<section class="item"><div class="hd"><div><h2 class="ttl">${esc(title)}<button type="button" class="cnt" data-i="${ITEMS.indexOf(it)}" aria-label="${esc(it.title)}のレビューを全件見る">${it.reviews.length}件 ›</button></h2><p class="sub">${esc(sub)}</p></div><div class="nav"><button type="button" data-d="-1" aria-label="前のレビュー">‹</button><button type="button" data-d="1" aria-label="次のレビュー">›</button></div></div>
+<div class="row"><div class="side">${side}</div>
+<div class="tr">${mix(it.reviews).map(r=>{const k=K[r.s]||'etc';return `<article class="rv" style="--c:var(--${k});--cb:var(--${k}bg)"><span class="tag">${esc(r.s)}</span><p class="tx">${esc(r.r)}</p><button class="more" type="button" hidden>続きを読む</button></article>`}).join('')}</div></div></section>`}).join('');
+const ov2=shuffle(OTH.filter(o=>g==='all'||o.genres.includes(g)));document.getElementById('og').innerHTML=ov2.map(o=>`<a class="oc" href="${esc(o.url)}" target="_blank" rel="noopener"><img src="${esc(o.thumb)}" alt="${esc(o.title)}のnote記事" loading="lazy"><b>${esc(o.title)}</b><span>${esc(o.sub)}</span></a>`).join('');document.getElementById('oth').hidden=!ov2.length;
+em.hidden=vis.length+ov2.length>0;requestAnimationFrame(fit)};
+const fit=()=>list.querySelectorAll('.rv:not(.open)').forEach(c=>{const t=c.querySelector('.tx');c.querySelector('.more').hidden=t.scrollHeight<=t.clientHeight+1});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(fit,150)});
+document.fonts&&document.fonts.ready.then(fit);
+render('all');
+const ov=document.getElementById('ov'),ovg=document.getElementById('ovg');let lastF=null;
+const openAll=i=>{const it=ITEMS[i];lastF=document.activeElement;document.getElementById('ovt').innerHTML=esc(it.title)+'<small>'+it.reviews.length+'件</small>';ovg.innerHTML=it.reviews.map(r=>{const k=K[r.s]||'etc';return `<article class="rv" style="--c:var(--${k});--cb:var(--${k}bg)"><span class="tag">${esc(r.s)}</span><p class="tx">${esc(r.r)}</p></article>`}).join('');ov.hidden=false;document.body.classList.add('lock');document.getElementById('ovb').scrollTop=0;document.getElementById('ovx').focus()};
+const closeAll=()=>{ov.hidden=true;document.body.classList.remove('lock');lastF&&lastF.focus()};
+document.getElementById('ovx').onclick=closeAll;addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)closeAll()});
+list.addEventListener('click',e=>{const ct=e.target.closest('.cnt');if(ct){openAll(+ct.dataset.i);return}const n=e.target.closest('.nav button');if(n){const tr=n.closest('.item').querySelector('.tr');tr.scrollBy({left:tr.clientWidth*0.8*n.dataset.d,behavior:'smooth'});return}const b=e.target.closest('.more');if(!b)return;const c=b.closest('.rv');c.classList.toggle('open');b.textContent=c.classList.contains('open')?'閉じる':'続きを読む'});
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render(b.dataset.g)});
+{const B=[['小学校','小学校','sho'],['中学校','中学校','chu'],['高等学校','高校','ko'],['その他','その他','etc']],c={小学校:0,中学校:0,高等学校:0,その他:0};ITEMS.forEach(it=>it.reviews.forEach(r=>{c[c[r.s]!==undefined?r.s:'その他']++}));document.getElementById('bd').innerHTML=B.map(([l,s,k])=>`<span style="--c:var(--${k});--cb:var(--${k}bg)" title="${l}">${s}<b>${c[l]}</b></span>`).join('')}
+const total=ITEMS.reduce((a,it)=>a+it.reviews.length,0),n=document.getElementById('n');
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)n.textContent=total;else{const bd=document.getElementById('bd');bd.classList.add('wait');n.textContent=1;const fw=()=>{const c=document.querySelector('.ctr'),r=c.getBoundingClientRect(),q=n.getBoundingClientRect(),cols=['#ff7a59','#ffd95a','#8dbff0','#8fd39a','#c4a6ef','#f0a48c','#e9a45f'];[[0,0]].forEach(([dx,dy],k)=>setTimeout(()=>{const cx=q.left-r.left+q.width/2+dx,cy=q.top-r.top+q.height/2+dy;for(let i=0;i<40;i++){const d=document.createElement('i');d.className='fwp';const a=i/40*Math.PI*2,R=60+Math.random()*50;d.style.cssText=`left:${cx}px;top:${cy}px;background:${cols[(i+k)%7]};--x:${Math.cos(a)*R}px;--y:${Math.sin(a)*R}px;animation-duration:${0.9+Math.random()*0.4}s`;c.appendChild(d);setTimeout(()=>d.remove(),1500)}},k*220))};const t0=performance.now();const f=t=>{const p=Math.min((t-t0)/2600,1);n.textContent=Math.max(1,Math.round(total*(1-(1-p)**3)));if(p<1)requestAnimationFrame(f);else{fw();bd.querySelectorAll('span').forEach((s,i)=>s.style.animationDelay=(.3+i*.12)+'s');bd.classList.replace('wait','in')}};requestAnimationFrame(f)}
+addEventListener("claude:export",e=>e.detail.setRows("#list",ITEMS.flatMap(it=>it.reviews.map(r=>({"教材":it.title,"校種":r.s,"レビュー":r.r})))));
+}
+</script></body></html>
