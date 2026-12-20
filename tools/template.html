@@ -12,6 +12,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "M PLUS Rounde
 .wrap{max-width:1100px;margin:0 auto;padding:28px 16px 48px}
 h1,.ttl,.num{font-family:"M PLUS Rounded 1c",sans-serif}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.bdg{white-space:nowrap;display:inline-block}.nb{font-size:11.5px;font-weight:700;margin-left:6px;padding:2px 9px;border-radius:999px;border:1.5px solid #ff7a59;color:#ff7a59;vertical-align:3px;white-space:nowrap;font-family:"M PLUS Rounded 1c",sans-serif}.nb:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#ff7a59;margin-right:5px;vertical-align:1px}.rv{position:relative}.rvn{position:absolute;top:13px;right:14px;font-size:10.5px;font-weight:700;color:#ff7a59}.rvn:before{content:"● "}
 </style></head><body><div class="wrap">
 <style>
 header{text-align:center;margin-bottom:22px}
@@ -85,14 +86,15 @@ const thumb=(url,src,alt)=>`<a class="th" href="${esc(url)}" target="_blank" rel
 const mini=(label,ps)=>`<div class="parts"><p>${esc(label)}</p><div class="pg">${ps.map(p=>`<a href="${esc(p.url)}" target="_blank" rel="noopener"><img src="${esc(p.thumb)}" alt="${esc(p.title)}">${esc(p.label)}</a>`).join('')}</div></div>`;
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const mix=rs=>{const a=shuffle([...rs]);if(a.length>2&&a[0].s===a[1].s){const j=a.findIndex((r,i)=>i>1&&r.s!==a[0].s);if(j>0)[a[1],a[j]]=[a[j],a[1]]}return a};
+const NCUT=Date.now()-90*864e5;const isN=r=>!!r.d&&Date.parse(r.d)>=NCUT;const ord=rs=>shuffle(rs.filter(isN)).concat(mix(rs.filter(r=>!isN(r))));const NB=r=>isN(r)?'<span class="rvn">新着</span>':'';
 const render=g=>{const vis=shuffle(ITEMS.filter(it=>g==='all'||it.genres.includes(g)));
 list.innerHTML=vis.map(it=>{const pt=g!=='all'&&it.parts?it.parts.find(p=>p.genre===g):null;
 const title=pt?pt.name:it.title,sub=pt?pt.sub:it.sub,gen=pt?pt.genre:it.genres.join('・');
 const side=pt?thumb(pt.url,pt.thumb,pt.title)+mini('▼地歴公民セットはこちら',[{url:it.url,thumb:it.thumb,title:it.title,label:'授業開き3選'}])
  :thumb(it.url,it.thumb,it.title+'のnote記事')+(it.parts?mini(it.partsLabel||'▼個別記事はこちら',it.parts):'');
-return `<section class="item"><div class="hd"><div><h2 class="ttl">${esc(title)}<button type="button" class="cnt" data-i="${ITEMS.indexOf(it)}" aria-label="${esc(it.title)}のレビューを全件見る">${it.reviews.length}件 ›</button></h2><p class="sub">${esc(sub)}</p></div><div class="nav"><button type="button" data-d="-1" aria-label="前のレビュー">‹</button><button type="button" data-d="1" aria-label="次のレビュー">›</button></div></div>
+return `<section class="item"><div class="hd"><div><h2 class="ttl">${esc(title)}<span class="bdg"><button type="button" class="cnt" data-i="${ITEMS.indexOf(it)}" aria-label="${esc(it.title)}のレビューを全件見る">${it.reviews.length}件 ›</button>${it.reviews.some(isN)?'<span class="nb">新着レビュー</span>':''}</span></h2><p class="sub">${esc(sub)}</p></div><div class="nav"><button type="button" data-d="-1" aria-label="前のレビュー">‹</button><button type="button" data-d="1" aria-label="次のレビュー">›</button></div></div>
 <div class="row"><div class="side">${side}</div>
-<div class="tr">${mix(it.reviews).map(r=>{const k=K[r.s]||'etc';return `<article class="rv" style="--c:var(--${k});--cb:var(--${k}bg)"><span class="tag">${esc(r.s)}</span><p class="tx">${esc(r.r)}</p><button class="more" type="button" hidden>続きを読む</button></article>`}).join('')}</div></div></section>`}).join('');
+<div class="tr">${ord(it.reviews).map(r=>{const k=K[r.s]||'etc';return `<article class="rv" style="--c:var(--${k});--cb:var(--${k}bg)"><span class="tag">${esc(r.s)}</span>${NB(r)}<p class="tx">${esc(r.r)}</p><button class="more" type="button" hidden>続きを読む</button></article>`}).join('')}</div></div></section>`}).join('');
 const ov2=shuffle(OTH.filter(o=>g==='all'||o.genres.includes(g)));document.getElementById('og').innerHTML=ov2.map(o=>`<a class="oc" href="${esc(o.url)}" target="_blank" rel="noopener"><img src="${esc(o.thumb)}" alt="${esc(o.title)}のnote記事" loading="lazy"><b>${esc(o.title)}</b><span>${esc(o.sub)}</span></a>`).join('');document.getElementById('oth').hidden=!ov2.length;
 em.hidden=vis.length+ov2.length>0;requestAnimationFrame(fit)};
 const fit=()=>list.querySelectorAll('.rv:not(.open)').forEach(c=>{const t=c.querySelector('.tx');c.querySelector('.more').hidden=t.scrollHeight<=t.clientHeight+1});
@@ -100,7 +102,7 @@ let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(fit,150)});
 document.fonts&&document.fonts.ready.then(fit);
 render('all');
 const ov=document.getElementById('ov'),ovg=document.getElementById('ovg');let lastF=null;
-const openAll=i=>{const it=ITEMS[i];lastF=document.activeElement;document.getElementById('ovt').innerHTML=esc(it.title)+'<small>'+it.reviews.length+'件</small>';ovg.innerHTML=mix(it.reviews).map(r=>{const k=K[r.s]||'etc';return `<article class="rv" style="--c:var(--${k});--cb:var(--${k}bg)"><span class="tag">${esc(r.s)}</span><p class="tx">${esc(r.r)}</p></article>`}).join('');ov.hidden=false;document.body.classList.add('lock');document.getElementById('ovb').scrollTop=0;document.getElementById('ovx').focus()};
+const openAll=i=>{const it=ITEMS[i];lastF=document.activeElement;document.getElementById('ovt').innerHTML=esc(it.title)+'<small>'+it.reviews.length+'件</small>';ovg.innerHTML=ord(it.reviews).map(r=>{const k=K[r.s]||'etc';return `<article class="rv" style="--c:var(--${k});--cb:var(--${k}bg)"><span class="tag">${esc(r.s)}</span>${NB(r)}<p class="tx">${esc(r.r)}</p></article>`}).join('');ov.hidden=false;document.body.classList.add('lock');document.getElementById('ovb').scrollTop=0;document.getElementById('ovx').focus()};
 const closeAll=()=>{ov.hidden=true;document.body.classList.remove('lock');lastF&&lastF.focus()};
 document.getElementById('ovx').onclick=closeAll;addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)closeAll()});
 list.addEventListener('click',e=>{const ct=e.target.closest('.cnt');if(ct){openAll(+ct.dataset.i);return}const n=e.target.closest('.nav button');if(n){const tr=n.closest('.item').querySelector('.tr');tr.scrollBy({left:tr.clientWidth*0.8*n.dataset.d,behavior:'smooth'});return}const b=e.target.closest('.more');if(!b)return;const c=b.closest('.rv');c.classList.toggle('open');b.textContent=c.classList.contains('open')?'閉じる':'続きを読む'});

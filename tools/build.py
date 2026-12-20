@@ -75,7 +75,7 @@ def load(k,title):
         if kk in seen:
             if x[6]=='中学校': out[seen[kk]]['s']=x[6]
             continue
-        seen[kk]=len(out);out.append({'s':x[6],'r':txt})
+        seen[kk]=len(out);out.append({'s':x[6],'r':txt,'d':(x[10][:10].replace('/','-') if len(x)>10 else '')})
     return out
 items=[];known=set()
 for it in cfg['items']:
